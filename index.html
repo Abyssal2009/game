@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergent Realms</title>
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Top Bar -->
+    <div id="top-bar">
+      <div id="world-clock">
+        <span id="clock-icon">☀</span>
+        <span id="clock-time">Day 1 - Spring</span>
+      </div>
+      <div id="world-stats-brief">
+        <span id="population-count">Pop: 0</span>
+        <span id="faction-count">Factions: 0</span>
+      </div>
+      <div id="event-ticker"></div>
+      <div id="overlay-toggles">
+        <button class="overlay-btn" data-overlay="trade" title="Trade Routes">⇄</button>
+        <button class="overlay-btn" data-overlay="factions" title="Faction Borders">⚑</button>
+        <button class="overlay-btn" data-overlay="resources" title="Resource Heatmap">◆</button>
+        <button class="overlay-btn" data-overlay="relations" title="Relationship Web">♥</button>
+        <button class="overlay-btn" data-overlay="buildings" title="Building Footprints">⌂</button>
+      </div>
+    </div>
+
+    <!-- Left Sidebar -->
+    <div id="left-sidebar" class="sidebar hidden">
+      <div class="sidebar-header">
+        <span id="left-sidebar-title">Details</span>
+        <button class="sidebar-close" data-sidebar="left">✕</button>
+      </div>
+      <div id="left-sidebar-content"></div>
+    </div>
+
+    <!-- Right Sidebar -->
+    <div id="right-sidebar" class="sidebar hidden">
+      <div class="sidebar-header">
+        <span>World Stats</span>
+        <button class="sidebar-close" data-sidebar="right">✕</button>
+      </div>
+      <div id="right-sidebar-content">
+        <div id="stats-panel"></div>
+        <canvas id="economy-chart" width="280" height="150"></canvas>
+        <div id="market-ticker"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Power Bar -->
+    <div id="power-bar">
+      <div id="power-tabs">
+        <button class="power-tab active" data-tab="terrain">Terrain</button>
+        <button class="power-tab" data-tab="creatures">Creatures</button>
+        <button class="power-tab" data-tab="resources">Resources</button>
+        <button class="power-tab" data-tab="disasters">Disasters</button>
+        <button class="power-tab" data-tab="time">Time</button>
+      </div>
+      <div id="power-tools"></div>
+      <div id="brush-controls">
+        <div id="brush-size-selector">
+          <button class="brush-dot active" data-size="1"><span class="dot" style="width:6px;height:6px"></span></button>
+          <button class="brush-dot" data-size="2"><span class="dot" style="width:10px;height:10px"></span></button>
+          <button class="brush-dot" data-size="3"><span class="dot" style="width:14px;height:14px"></span></button>
+          <button class="brush-dot" data-size="4"><span class="dot" style="width:18px;height:18px"></span></button>
+          <button class="brush-dot" data-size="5"><span class="dot" style="width:22px;height:22px"></span></button>
+        </div>
+        <div id="brush-preview-wrap">
+          <canvas id="brush-preview" width="36" height="36"></canvas>
+        </div>
+        <span id="selected-power-label">No tool selected</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="tooltip" class="hidden"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

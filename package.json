@@ -1,0 +1,24 @@
+{
+  "name": "game",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "vite": "^7.3.1",
+    "vitest": "^4.0.18"
+  },
+  "dependencies": {
+    "cannon-es": "^0.20.0",
+    "chart.js": "^4.5.1",
+    "idb-keyval": "^6.2.2",
+    "simplex-noise": "^4.0.3",
+    "three": "^0.182.0"
+  }
+}
